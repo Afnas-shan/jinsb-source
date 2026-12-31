@@ -11,17 +11,6 @@
    "section": "Utilities",
    "file": "packages/com.afnas.badgehider-0.1.json",
    "sha256": "19503e4244db854a4983005aeeb9730e720904e52cca83fc74c3220a9ac708b9"
-  },
-  {
-   "id": "com.afnas.hello",
-   "name": "Hello",
-   "version": "1.0",
-   "author": "Afnas",
-   "description": "Example tweak. Copy this folder to make your own.",
-   "section": "Examples",
-   "file": "packages/com.afnas.hello-1.0.json",
-   "sha256": "4a5cbe6cc047a04e45a8f80741d791ccd73db248fc6f8509ffebc7df836c0f0c",
-   "icon": "icons/com.afnas.hello.png"
   }
  ],
  "icon": "icon.png"
