@@ -1,0 +1,17 @@
+{
+ "id": "com.afnas.hello",
+ "name": "Hello",
+ "version": "1.0",
+ "author": "Afnas",
+ "description": "Example tweak. Copy this folder to make your own.",
+ "section": "Examples",
+ "prefs": [
+  {
+   "default": true,
+   "key": "enabled",
+   "kind": "switch",
+   "title": "Enabled"
+  }
+ ],
+ "script": "// Hello example tweak for jinsb\nlog(\"hello from Afnas Tweaks\", device.model, \"iOS\", device.system);\nonSwitch(on => log(\"Hello switched\", on ? \"on\" : \"off\"));\n"
+}
