@@ -4,13 +4,13 @@
  "packages": [
   {
    "id": "com.afnas.badgehider",
-   "name": "Badge Hider (Diagnostic)",
-   "version": "0.1",
+   "name": "Badge Hider",
+   "version": "0.2",
    "author": "Afnas",
-   "description": "Diagnostic prototype: inspect SpringBoard icon badge views and their view hierarchy.",
+   "description": "Hides home screen icon badges.",
    "section": "Utilities",
-   "file": "packages/com.afnas.badgehider-0.1.json",
-   "sha256": "19503e4244db854a4983005aeeb9730e720904e52cca83fc74c3220a9ac708b9"
+   "file": "packages/com.afnas.badgehider-0.2.json",
+   "sha256": "4bf4024a25162efcb5c2504cb3acda91db37b85457584efcbde75100add86f4e"
   }
  ],
  "icon": "icon.png"
