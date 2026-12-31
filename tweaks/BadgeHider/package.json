@@ -1,0 +1,16 @@
+{
+  "author": "Afnas",
+  "description": "Diagnostic prototype: inspect SpringBoard icon badge views and their view hierarchy.",
+  "id": "com.afnas.badgehider",
+  "name": "Badge Hider (Diagnostic)",
+  "prefs": [
+    {
+      "default": true,
+      "key": "enabled",
+      "kind": "switch",
+      "title": "Run diagnostics"
+    }
+  ],
+  "section": "Utilities",
+  "version": "0.1"
+}
