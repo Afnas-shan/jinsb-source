@@ -1,1 +1,0 @@
-{"author":"Afnas","description":"Example tweak. Copy this folder to make your own.","id":"com.afnas.hello","name":"Hello","prefs":[{"default":true,"key":"enabled","kind":"switch","title":"Enabled"}],"section":"Examples","version":"1.0"}
