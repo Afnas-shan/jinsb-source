@@ -1,0 +1,18 @@
+{
+ "name": "Afnas Tweaks",
+ "description": "My own tweaks for jinsb.",
+ "packages": [
+  {
+   "id": "com.afnas.hello",
+   "name": "Hello",
+   "version": "1.0",
+   "author": "Afnas",
+   "description": "Example tweak. Copy this folder to make your own.",
+   "section": "Examples",
+   "file": "packages/com.afnas.hello-1.0.json",
+   "sha256": "4a5cbe6cc047a04e45a8f80741d791ccd73db248fc6f8509ffebc7df836c0f0c",
+   "icon": "icons/com.afnas.hello.png"
+  }
+ ],
+ "icon": "icon.png"
+}
