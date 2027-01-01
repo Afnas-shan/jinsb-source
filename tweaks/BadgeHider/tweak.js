@@ -10,7 +10,7 @@ function mode(){
 }
 function badgeColor(){
  const m=mode();
- if(m==="glass") return color(1,1,1,0.2);
+ if(m==="glass") return color(1,1,1,0.12);
  if(m==="purple") return color(0.55,0.35,1,0.9);
  if(m==="blue") return color(0.2,0.6,1,0.9);
  if(m==="black") return color(0.05,0.05,0.05,0.85);
