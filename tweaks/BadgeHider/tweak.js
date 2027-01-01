@@ -64,9 +64,21 @@ function playBounce(badge) {
     badge.layer().addAnimation_forKey_(group, "glassBounce");
   } catch (e) { log("[GlassBadge] bounce error", e); }
 }
+function addTap(badge){
+ try{
+  if(badge.valueForKey_("glassTap")) return;
+  badge.setUserInteractionEnabled_(true);
+  const tap=cls("UITapGestureRecognizer").alloc().initWithTarget_action_(badge,"glassTapAction");
+  badge.addGestureRecognizer_(tap);
+  badge.setValue_forKey_(true,"glassTap");
+ }catch(e){log("[GlassBadge] tap error",e);}
+}
+hook(BADGE,"glassTapAction",(self,orig)=>{
+ try{ self.setAlpha_(0); after(5,()=>{ if(!hidden) self.setAlpha_(1); }); }catch(e){}
+});
 function refresh() {
   readSettings();
-  for (const badge of views(BADGE)) { styleBadge(badge); if (bounce) playBounce(badge); }
+  for (const badge of views(BADGE)) { styleBadge(badge); addTap(badge); if (bounce) playBounce(badge); }
   didHide = hidden;
 }
 
