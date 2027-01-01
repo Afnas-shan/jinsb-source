@@ -74,7 +74,7 @@ function addTap(badge){
  }catch(e){log("[GlassBadge] tap error",e);}
 }
 hook(BADGE,"glassTapAction",(self,orig)=>{
- try{ self.setAlpha_(0); after(5,()=>{ if(!hidden) self.setAlpha_(1); }); }catch(e){}
+ try{ playBounce(self); after(0.35,()=>self.setAlpha_(0)); after(5,()=>{ if(!hidden){ self.setAlpha_(1); playBounce(self); } }); }catch(e){}
 });
 function refresh() {
   readSettings();
