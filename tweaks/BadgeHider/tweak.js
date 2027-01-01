@@ -1,18 +1,32 @@
-// Badge Hider for jinsb - hides home screen icon badges
+// Badge Hider for jinsb
+// Only affects SpringBoard icon badge opacity.
+
 let enabled = true;
-function apply() {
-  for (const v of views("SBIconBadgeView")) {
-    try { v.setHidden_(enabled); v.setAlpha_(enabled ? 0 : 1); } catch (e) {}
+
+function applyToVisibleBadges() {
+  const badges = views("SBIconBadgeView");
+  for (const badge of badges) {
+    try {
+      badge.setAlpha_(enabled ? 0 : 1);
+    } catch (e) {
+      log("[BadgeHider] update error:", e);
+    }
   }
-  log("[BadgeHider]", enabled ? "badges hidden" : "badges shown");
+  log("[BadgeHider]", enabled ? "hiding" : "showing", badges.length, "badges");
 }
-hook("SBIconBadgeView", "didMoveToWindow", (self, orig) => {
-  orig();
-  try { self.setHidden_(enabled); self.setAlpha_(enabled ? 0 : 1); } catch (e) {}
+
+hook("SBIconBadgeView", "alpha", (self, orig) => {
+  const value = orig();
+  return enabled && value === 1 ? 0 : value;
 });
-hook("SBIconBadgeView", "layoutSubviews", (self, orig) => {
-  orig();
-  if (enabled) { try { self.setHidden_(true); self.setAlpha_(0); } catch (e) {} }
+
+hook("SBIconBadgeView", "setAlpha:", (self, orig, value) => {
+  return orig(enabled && value === 1 ? 0 : value);
 });
-onSwitch(on => { enabled = on; apply(); });
-apply();
+
+onSwitch(on => {
+  enabled = on;
+  applyToVisibleBadges();
+});
+
+applyToVisibleBadges();
