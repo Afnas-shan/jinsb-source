@@ -5,12 +5,12 @@
   {
    "id": "com.afnas.badgehider",
    "name": "Badge Hider",
-   "version": "0.5",
+   "version": "0.6",
    "author": "Afnas",
    "description": "Hide badges, or glass/color badge style.",
    "section": "Utilities",
-   "file": "packages/com.afnas.badgehider-0.5.json",
-   "sha256": "fcd8dd0feda23fa70cf0ee58af9bdcaefa1189d17e7331f515c2393e3820aa60"
+   "file": "packages/com.afnas.badgehider-0.6.json",
+   "sha256": "b7c962cfcd315483c839e4708b4c10d2b1af1bba78e04cb7e91a48c292ecd2de"
   }
  ],
  "icon": "icon.png"
