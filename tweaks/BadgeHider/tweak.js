@@ -64,7 +64,7 @@ function playBounce(badge) {
 
 function refresh() {
   readSettings();
-  for (const badge of views(BADGE)) styleBadge(badge);
+  for (const badge of views(BADGE)) { styleBadge(badge); if (bounce) playBounce(badge); }
   didHide = hidden;
 }
 
