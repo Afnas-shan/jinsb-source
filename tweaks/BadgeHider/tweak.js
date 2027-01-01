@@ -36,7 +36,7 @@ function readSettings() {
 
 function styleBadge(badge) {
   try {
-    badge.setOverrideBadgeBackgroundColor_(tint);
+    badge.setUserInteractionEnabled_(true); badge.setOverrideBadgeBackgroundColor_(tint);
     badge.setValue_forKeyPath_(tint ? SCALE : 1, "layer.transform.scale");
     if (hidden) badge.setAlpha_(0);
     else if (didHide) badge.setAlpha_(1);
@@ -64,21 +64,18 @@ function playBounce(badge) {
     badge.layer().addAnimation_forKey_(group, "glassBounce");
   } catch (e) { log("[GlassBadge] bounce error", e); }
 }
-function addTap(badge){
- try{
-  if(badge.valueForKey_("glassTap")) return;
-  badge.setUserInteractionEnabled_(true);
-  const tap=cls("UITapGestureRecognizer").alloc().initWithTarget_action_(badge,"glassTapAction");
-  badge.addGestureRecognizer_(tap);
-  badge.setValue_forKey_(true,"glassTap");
- }catch(e){log("[GlassBadge] tap error",e);}
+let lastBounce=0;
+function maybeBounce(badge){
+ const now=Date.now();
+ if(bounce && now-lastBounce>800){ lastBounce=now; playBounce(badge); }
 }
-hook(BADGE,"glassTapAction",(self,orig)=>{
- try{ playBounce(self); after(0.35,()=>self.setAlpha_(0)); after(5,()=>{ if(!hidden){ self.setAlpha_(1); playBounce(self); } }); }catch(e){}
+hook(BADGE,"touchesBegan:withEvent:",(self,orig,t,e)=>{
+ orig(t,e);
+ try{ playBounce(self); after(0.35,()=>self.setAlpha_(0)); after(5,()=>{ if(!hidden){ self.setAlpha_(1); playBounce(self); } }); }catch(err){}
 });
 function refresh() {
   readSettings();
-  for (const badge of views(BADGE)) { styleBadge(badge); addTap(badge); if (bounce) playBounce(badge); }
+  for (const badge of views(BADGE)) { styleBadge(badge); if (bounce) playBounce(badge); }
   didHide = hidden;
 }
 
@@ -87,12 +84,10 @@ hook(BADGE, "setAlpha:", (self, orig, alpha) => { readSettings(); return orig(hi
 hook(BADGE, "setOverrideBadgeBackgroundColor:", (self, orig, color) => { readSettings(); return orig(tint || color); });
 
 // Style badges that appear later.
+hook(BADGE,"_configureForText:highlighted:",(self,orig,t,h)=>{ const old=self.text(); orig(t,h); readSettings(); if(bounce && old!==t) after(0,()=>playBounce(self)); });
 hook(BADGE, "didMoveToWindow", (self, orig) => {
   orig();
-  if (hidden || tint || bounce) after(0, () => {
-    styleBadge(self);
-    if (bounce) playBounce(self);
-  });
+  readSettings(); after(0, () => { styleBadge(self); maybeBounce(self); });
 });
 
 try{onPrefs(refresh);}catch(e){log('[GlassBadge] onPrefs not available');}
