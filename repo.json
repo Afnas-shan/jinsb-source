@@ -5,12 +5,12 @@
   {
    "id": "com.afnas.badgehider",
    "name": "Badge Hider",
-   "version": "0.4",
+   "version": "0.5",
    "author": "Afnas",
-   "description": "Hide badges, or show custom emoji/text badge.",
+   "description": "Hide badges, or glass/color badge style.",
    "section": "Utilities",
-   "file": "packages/com.afnas.badgehider-0.4.json",
-   "sha256": "0a46ecedd5cabcb60c06444fa44c0ae37531ecf939b6b74c656a930c57c7d523"
+   "file": "packages/com.afnas.badgehider-0.5.json",
+   "sha256": "fcd8dd0feda23fa70cf0ee58af9bdcaefa1189d17e7331f515c2393e3820aa60"
   }
  ],
  "icon": "icon.png"
