@@ -5,12 +5,12 @@
   {
    "id": "com.afnas.badgehider",
    "name": "Badge Hider",
-   "version": "0.2",
+   "version": "0.3",
    "author": "Afnas",
    "description": "Hides home screen icon badges.",
    "section": "Utilities",
-   "file": "packages/com.afnas.badgehider-0.2.json",
-   "sha256": "4bf4024a25162efcb5c2504cb3acda91db37b85457584efcbde75100add86f4e"
+   "file": "packages/com.afnas.badgehider-0.3.json",
+   "sha256": "6e4769138a4f9e5eb64c04a9aed90553f32e1949dc2f5e09b6a7ca89d79cd031"
   }
  ],
  "icon": "icon.png"

@@ -1,0 +1,10 @@
+{
+ "id": "com.afnas.badgehider",
+ "name": "Badge Hider",
+ "version": "0.3",
+ "author": "Afnas",
+ "description": "Hides home screen icon badges.",
+ "section": "Utilities",
+ "prefs": [],
+ "script": "// Badge Hider for jinsb\n// Only affects SpringBoard icon badge opacity.\n\nlet enabled = true;\n\nfunction applyToVisibleBadges() {\n  const badges = views(\"SBIconBadgeView\");\n  for (const badge of badges) {\n    try {\n      badge.setAlpha_(enabled ? 0 : 1);\n    } catch (e) {\n      log(\"[BadgeHider] update error:\", e);\n    }\n  }\n  log(\"[BadgeHider]\", enabled ? \"hiding\" : \"showing\", badges.length, \"badges\");\n}\n\nhook(\"SBIconBadgeView\", \"alpha\", (self, orig) => {\n  const value = orig();\n  return enabled && value === 1 ? 0 : value;\n});\n\nhook(\"SBIconBadgeView\", \"setAlpha:\", (self, orig, value) => {\n  return orig(enabled && value === 1 ? 0 : value);\n});\n\nonSwitch(on => {\n  enabled = on;\n  applyToVisibleBadges();\n});\n\napplyToVisibleBadges();\n"
+}
