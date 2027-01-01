@@ -10,7 +10,8 @@
    "description": "Hide badges, or glass/color badge style.",
    "section": "Utilities",
    "file": "packages/com.afnas.badgehider-0.6.json",
-   "sha256": "b7c962cfcd315483c839e4708b4c10d2b1af1bba78e04cb7e91a48c292ecd2de"
+   "sha256": "b7c962cfcd315483c839e4708b4c10d2b1af1bba78e04cb7e91a48c292ecd2de",
+   "icon": "icons/com.afnas.badgehider.png"
   }
  ],
  "icon": "icon.png"
