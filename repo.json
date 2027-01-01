@@ -4,13 +4,13 @@
  "packages": [
   {
    "id": "com.afnas.badgehider",
-   "name": "Badge Hider",
-   "version": "0.6",
+   "name": "GlassBadge",
+   "version": "1.0",
    "author": "Afnas",
-   "description": "Hide badges, or glass/color badge style.",
+   "description": "Glass badge with numbers, or hide badges.",
    "section": "Utilities",
-   "file": "packages/com.afnas.badgehider-0.6.json",
-   "sha256": "b7c962cfcd315483c839e4708b4c10d2b1af1bba78e04cb7e91a48c292ecd2de",
+   "file": "packages/com.afnas.badgehider-1.0.json",
+   "sha256": "73db58a02dc7f3ad0becc03bb2fe62e2431a93cb7d26a0afa0b54524c2a4bb90",
    "icon": "icons/com.afnas.badgehider.png"
   }
  ],
