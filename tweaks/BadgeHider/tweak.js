@@ -1,32 +1,30 @@
-// Badge Hider for jinsb
-// Only affects SpringBoard icon badge opacity.
-
+// Badge Hider / Custom Badge for jinsb
 let enabled = true;
-
-function applyToVisibleBadges() {
-  const badges = views("SBIconBadgeView");
-  for (const badge of badges) {
-    try {
-      badge.setAlpha_(enabled ? 0 : 1);
-    } catch (e) {
-      log("[BadgeHider] update error:", e);
-    }
-  }
-  log("[BadgeHider]", enabled ? "hiding" : "showing", badges.length, "badges");
+function customText() {
+  if (!pref("useCustom")) return null;
+  if (pref("heart")) return "❤️";
+  if (pref("dot")) return "•";
+  if (pref("bang")) return "!";
+  return "🔥";
 }
-
-hook("SBIconBadgeView", "alpha", (self, orig) => {
-  const value = orig();
-  return enabled && value === 1 ? 0 : value;
+function apply() {
+  const t = customText();
+  for (const b of views("SBIconBadgeView")) {
+    try {
+      if (enabled && t) { b.setOverrideText_(t); b.setAlpha_(1); }
+      else if (enabled) { b.setOverrideText_(null); b.setAlpha_(0); }
+      else { b.setOverrideText_(null); b.setAlpha_(1); }
+    } catch(e){ log("[BadgeHider] error", e); }
+  }
+  log("[BadgeHider]", enabled ? (t ? "custom "+t : "hiding") : "showing");
+}
+hook("SBIconBadgeView", "setAlpha:", (self, orig, v) => {
+  const t = customText();
+  return orig(enabled && !t && v === 1 ? 0 : v);
 });
-
-hook("SBIconBadgeView", "setAlpha:", (self, orig, value) => {
-  return orig(enabled && value === 1 ? 0 : value);
+hook("SBIconBadgeView", "setOverrideText:", (self, orig, v) => {
+  const t = customText();
+  return orig(enabled && t ? t : v);
 });
-
-onSwitch(on => {
-  enabled = on;
-  applyToVisibleBadges();
-});
-
-applyToVisibleBadges();
+onSwitch(on => { enabled = on; apply(); });
+apply();
