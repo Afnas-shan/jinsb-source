@@ -21,7 +21,7 @@ function apply(){
  for(const b of views("SBIconBadgeView")){
   try{
    if(enabled && m==="hide"){ b.setOverrideBadgeBackgroundColor_(null); b.setAlpha_(0); }
-   else if(enabled){ b.setOverrideBadgeBackgroundColor_(c); b.setAlpha_(1); try{const l=b.layer(); l.setBorderWidth_(0);}catch(e){} }
+   else if(enabled){ b.setOverrideBadgeBackgroundColor_(c); b.setAlpha_(1); try{const l=b.layer(); l.setBorderWidth_(0); try{b.setValue_forKeyPath_(0.85,'layer.transform.scale');}catch(e){}}catch(e){} }
    else { b.setOverrideBadgeBackgroundColor_(null); b.setAlpha_(1); }
   }catch(e){log("[GlassBadge] error",e);}
  }
