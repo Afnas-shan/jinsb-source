@@ -9,6 +9,7 @@ const STYLES = [
   ["purple", [0.55, 0.35, 1, 0.9]],
   ["blue",   [0.2, 0.6, 1, 0.9]],
   ["black",  [0.05, 0.05, 0.05, 0.85]],
+  ["adaptive", null],
   ["glass",  [1, 1, 1, 0.12]],
 ];
 
@@ -36,7 +37,15 @@ function readSettings() {
 
 function styleBadge(badge) {
   try {
-    badge.setUserInteractionEnabled_(true); badge.setOverrideBadgeBackgroundColor_(tint);
+    badge.setUserInteractionEnabled_(true); let useTint=tint;
+    if(pref("adaptive") && enabled && !hidden){
+      try{
+        let v=badge.superview(), img=null;
+        for(let i=0;i<4 && v;i++){ try{ img=v.iconImage?v.iconImage():null; }catch(e){} if(img) break; try{ img=v.image?v.image():null; }catch(e){} if(img) break; v=v.superview(); }
+        if(img && img.averageColor) useTint=img.averageColor();
+      }catch(e){ log("[GlassBadge] adaptive",e); }
+    }
+    badge.setOverrideBadgeBackgroundColor_(useTint);
     badge.setValue_forKeyPath_(tint ? SCALE : 1, "layer.transform.scale");
     if (hidden) badge.setAlpha_(0);
     else if (didHide) badge.setAlpha_(1);
