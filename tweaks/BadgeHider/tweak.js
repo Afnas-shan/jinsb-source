@@ -83,8 +83,8 @@ function refresh() {
 }
 
 // Keep SpringBoard from undoing the style.
-hook(BADGE, "setAlpha:", (self, orig, alpha) => orig(hidden ? 0 : alpha));
-hook(BADGE, "setOverrideBadgeBackgroundColor:", (self, orig, color) => orig(tint || color));
+hook(BADGE, "setAlpha:", (self, orig, alpha) => { readSettings(); return orig(hidden ? 0 : alpha); });
+hook(BADGE, "setOverrideBadgeBackgroundColor:", (self, orig, color) => { readSettings(); return orig(tint || color); });
 
 // Style badges that appear later.
 hook(BADGE, "didMoveToWindow", (self, orig) => {
@@ -95,7 +95,7 @@ hook(BADGE, "didMoveToWindow", (self, orig) => {
   });
 });
 
-onPrefs(refresh);
+try{onPrefs(refresh);}catch(e){log('[GlassBadge] onPrefs not available');}
 onSwitch(on => {
   enabled = on;
   refresh();
