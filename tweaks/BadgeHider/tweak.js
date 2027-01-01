@@ -48,20 +48,22 @@ function styleBadge(badge) {
 // One short spring, run by Core Animation. It removes itself when done.
 function playBounce(badge) {
   try {
-    if (!badge.window()) return; // called on removal too
+    if (!badge.window()) return;
     const size = tint ? SCALE : 1;
-    const spring = cls("CASpringAnimation").animationWithKeyPath_("transform.scale");
-    spring.setFromValue_(size * 0.4);
-    spring.setToValue_(size);
-    spring.setStiffness_(300);
-    spring.setDamping_(14);
-    spring.setDuration_(0.45);
-    badge.layer().addAnimation_forKey_(spring, "glassBounce");
-  } catch (e) {
-    log("[GlassBadge] bounce error", e);
-  }
+    const pop = cls("CAKeyframeAnimation").animationWithKeyPath_("transform.scale");
+    pop.setValues_([size*0.5, size*1.18, size*0.92, size*1.06, size]);
+    pop.setKeyTimes_([0, 0.35, 0.6, 0.8, 1]);
+    pop.setDuration_(0.65);
+    const wiggle = cls("CAKeyframeAnimation").animationWithKeyPath_("transform.rotation.z");
+    wiggle.setValues_([0, -0.14, 0.12, -0.06, 0]);
+    wiggle.setKeyTimes_([0, 0.3, 0.55, 0.8, 1]);
+    wiggle.setDuration_(0.65);
+    const group = cls("CAAnimationGroup").animation();
+    group.setAnimations_([pop, wiggle]);
+    group.setDuration_(0.65);
+    badge.layer().addAnimation_forKey_(group, "glassBounce");
+  } catch (e) { log("[GlassBadge] bounce error", e); }
 }
-
 function refresh() {
   readSettings();
   for (const badge of views(BADGE)) { styleBadge(badge); if (bounce) playBounce(badge); }
